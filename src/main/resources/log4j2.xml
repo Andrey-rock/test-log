@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Appenders>
+        <!-- Консольный аппендер для отладки -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </Console>
+
+        <!-- Kafka аппендер -->
+        <KafkaAppender name="Kafka"
+                       topic="application-logs"
+                       bootstrapServers="localhost:9092"
+                       acks="1"
+                       retries="3"
+                       batchSize="1024"
+                       lingerMs="0"
+                       bufferMemory="33554432"
+                       syncSend="false">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+            <!-- Можно добавить фильтры -->
+            <!--
+            <Filters>
+                <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+            </Filters>
+            -->
+        </KafkaAppender>
+
+        <!-- Асинхронный враппер для Kafka аппендера -->
+        <Async name="AsyncKafka" bufferSize="1024">
+            <AppenderRef ref="Kafka"/>
+        </Async>
+
+    </Appenders>
+
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="AsyncKafka"/>
+        </Root>
+
+        <!-- Пример специфичной конфигурации для пакета -->
+        <Logger name="com.example" level="DEBUG" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="AsyncKafka"/>
+        </Logger>
+    </Loggers>
+</Configuration>
