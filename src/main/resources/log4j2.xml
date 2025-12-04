@@ -17,12 +17,7 @@
                        bufferMemory="33554432"
                        syncSend="false">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
-            <!-- Можно добавить фильтры -->
-            <!--
-            <Filters>
-                <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
-            </Filters>
-            -->
+
         </KafkaAppender>
 
         <!-- Асинхронный враппер для Kafka аппендера -->
